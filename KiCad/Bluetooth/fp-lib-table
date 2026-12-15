@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "bbq10ble")(type "KiCad")(uri "${KIPRJMOD}/library/bbq10ble.pretty")(options "")(descr "BBQ10 BLE mainboard project footprints"))
+)

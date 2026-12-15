@@ -1,0 +1,8 @@
+# Copyright (c) 2026 sookigom-co
+# SPDX-License-Identifier: MIT
+
+config BBQ10_BT_STATUS_LED
+    bool "Show BLE profile and output status on the module RGB LED"
+    default y
+    depends on ZMK_BLE
+    depends on $(dt_alias_enabled,led0) && $(dt_alias_enabled,led1) && $(dt_alias_enabled,led2)

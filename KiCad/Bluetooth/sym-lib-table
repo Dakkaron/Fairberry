@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "bbq10ble")(type "KiCad")(uri "${KIPRJMOD}/library/bbq10ble.kicad_sym")(options "")(descr "BBQ10 BLE mainboard project symbols"))
+)

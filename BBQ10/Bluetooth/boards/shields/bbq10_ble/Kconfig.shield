@@ -1,0 +1,5 @@
+# Copyright (c) 2026 sookigom-co
+# SPDX-License-Identifier: MIT
+
+config SHIELD_BBQ10_BLE
+    def_bool $(shields_list_contains,bbq10_ble)

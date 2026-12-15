@@ -1,0 +1,9 @@
+file_format: "1"
+id: bbq10_ble
+name: BBQ10 BLE
+type: shield
+url: https://github.com/Dakkaron/Fairberry
+requires: [seeed_xiao]
+features:
+  - keys
+  - backlight

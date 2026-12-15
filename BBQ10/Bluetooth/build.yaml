@@ -1,0 +1,12 @@
+include:
+  - board: xiao_ble//zmk
+    shield: bbq10_ble
+    artifact-name: bbq10_ble-rev10-xiao_ble
+  - board: xiao_ble//zmk
+    shield: bbq10_ble
+    snippet: zmk-usb-logging
+    artifact-name: bbq10_ble-rev10-xiao_ble-matrix-diag
+  - board: xiao_ble//zmk
+    shield: bbq10_ble
+    snippet: bbq10-ble-passkey
+    artifact-name: bbq10_ble-rev10-xiao_ble-passkey

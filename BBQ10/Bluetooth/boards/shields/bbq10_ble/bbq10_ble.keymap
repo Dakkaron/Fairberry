@@ -1,0 +1,162 @@
+/*
+ * Copyright (c) 2026 sookigom-co
+ *
+ * SPDX-License-Identifier: MIT
+ */
+
+
+#include <behaviors.dtsi>
+#include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/keys.h>
+#include <dt-bindings/zmk/outputs.h>
+#include <dt-bindings/zmk/backlight.h>
+
+#define BASE 0
+#define SYM 1
+#define NAV 2
+#define BT 3
+
+/ {
+    behaviors {
+        // Tap for a one-shot SYM layer; hold to keep SYM active while pressed.
+        sym_key: sym_key {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            flavor = "tap-preferred";
+            bindings = <&mo>, <&sl>;
+        };
+
+        // Tap to select profile 1; Shift+tap to disconnect that profile.
+        bt_1: bt_1 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 0>, <&bt BT_DISC 0>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+
+        // Tap to select profile 2; Shift+tap to disconnect that profile.
+        bt_2: bt_2 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 1>, <&bt BT_DISC 1>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+
+        // Tap to select profile 3; Shift+tap to disconnect that profile.
+        bt_3: bt_3 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 2>, <&bt BT_DISC 2>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+
+        // Tap to select profile 4; Shift+tap to disconnect that profile.
+        bt_4: bt_4 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 3>, <&bt BT_DISC 3>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+
+        // Tap to select profile 5; Shift+tap to disconnect that profile.
+        bt_5: bt_5 {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&bt BT_SEL 4>, <&bt BT_DISC 4>;
+            mods = <(MOD_LSFT|MOD_RSFT)>;
+        };
+
+        // Hold for 1.0 s to clear the current profile's pairing; a short press does nothing.
+        lp_bt_clr: lp_bt_clr {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <1000>;
+            flavor = "tap-preferred";
+            bindings = <&bt>, <&none>;
+        };
+
+        // Hold for 3.0 s to clear pairing for all profiles; a short press does nothing.
+        lp_bt_clr_all: lp_bt_clr_all {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            tapping-term-ms = <3000>;
+            flavor = "tap-preferred";
+            bindings = <&bt>, <&none>;
+        };
+
+        // Blink the module RGB LED to show the current output and BLE profile status.
+        bt_status: bt_status {
+            compatible = "sookigom,behavior-bt-status";
+            #binding-cells = <0>;
+            display-name = "BT Status";
+        };
+    };
+
+    combos {
+        compatible = "zmk,combos";
+
+        combo_nav {
+            timeout-ms = <50>;
+            key-positions = <17 31>;
+            bindings = <&tog NAV>;
+            layers = <BASE NAV>;
+        };
+    };
+
+    keymap {
+        compatible = "zmk,keymap";
+
+        layer_base {
+            display-name = "BASE";
+            bindings = <
+                &kp Q            &kp E            &kp R            &kp U            &kp O
+                &kp W            &kp S            &kp G            &kp H            &kp L
+                &sym_key SYM SYM &kp D            &kp T            &kp Y            &kp I
+                &kp A            &kp P            &sk RSHFT        &kp RET          &kp BSPC
+                &sk LALT         &kp X            &kp V            &kp B            &kp LANG_HANGEUL
+                &kp SPACE        &kp Z            &kp C            &kp N            &kp M
+                &sk LCTRL        &sk LSHFT        &kp F            &kp J            &kp K
+            >;
+        };
+
+        layer_sym {
+            display-name = "SYM";
+            bindings = <
+                &kp HASH  &kp N2    &kp N3    &kp UNDER &kp PLUS
+                &kp N1    &kp N4    &kp FSLH  &kp COLON &kp DQT
+                &tog SYM  &kp N5    &kp LPAR  &kp RPAR  &kp MINUS
+                &kp STAR  &kp AT    &sk RSHFT &kp RET   &kp BSPC
+                &kp TAB   &kp N8    &kp QMARK &kp EXCL  &kp DLLR
+                &kp SPACE &kp N7    &kp N9    &kp COMMA &kp DOT
+                &kp N0    &sk LSHFT &kp N6    &kp SEMI  &kp SQT
+            >;
+        };
+
+        layer_nav {
+            display-name = "NAV";
+            bindings = <
+                &kp ESC          &kp PG_UP        &kp HOME         &kp PG_DN        &kp END
+                &kp UP           &kp DOWN         &kp TAB          &kp INS          &kp DEL
+                &tog NAV         &kp RIGHT        &studio_unlock   &bootloader      &sys_reset
+                &kp LEFT         &kp C_PP         &sk RSHFT        &kp RET          &kp BSPC
+                &sk LALT         &out OUT_TOG     &kp C_VOL_DN     &to BT           &kp LANG_HANGEUL
+                &kp SPACE        &bt BT_PRV       &bt BT_NXT       &kp C_MUTE       &kp C_VOL_UP
+                &sk LCTRL        &sk LSHFT        &bl BL_TOG       &bl BL_INC       &bl BL_DEC
+            >;
+        };
+
+        layer_bt {
+            display-name = "BT";
+            bindings = <
+                &to BASE                        &bt_2                           &bt_3                           &out OUT_USB                    &none
+                &bt_1                           &bt_4                           &none                           &none                           &none
+                &to BASE                        &bt_5                           &out OUT_TOG                    &none                           &bt_status
+                &lp_bt_clr_all BT_CLR_ALL_CMD 0 &bt BT_PRV                      &sk RSHFT                       &none                           &none
+                &none                           &none                           &none                           &out OUT_BLE                    &none
+                &none                           &none                           &lp_bt_clr BT_CLR_CMD 0         &bt BT_NXT                      &none
+                &none                           &sk LSHFT                       &none                           &none                           &none
+            >;
+        };
+    };
+};

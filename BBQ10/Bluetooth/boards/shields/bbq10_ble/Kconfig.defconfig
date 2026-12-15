@@ -1,0 +1,9 @@
+# Copyright (c) 2026 sookigom-co
+# SPDX-License-Identifier: MIT
+
+if SHIELD_BBQ10_BLE
+
+config ZMK_KEYBOARD_NAME
+    default "BBQ10 BLE"
+
+endif # SHIELD_BBQ10_BLE

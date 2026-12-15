@@ -1,0 +1,8 @@
+# Copyright (c) 2026 sookigom-co
+# SPDX-License-Identifier: MIT
+
+description: Blink the current BLE profile and output status on the module RGB LED
+
+compatible: "sookigom,behavior-bt-status"
+
+include: zero_param.yaml
